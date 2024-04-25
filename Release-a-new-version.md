@@ -5,7 +5,7 @@ Things to check before releasing a new version. Currently this process is fully 
 - Update dependencies (Gradle, AGP, GitHub Actions, etc ...). The [Renovate PR#240](https://github.com/fcitx5-android/fcitx5-android/pull/240) should be helpful.
 - Update submodules and prebuilt
 - Make sure it's reproducible ([F-Droid](https://github.com/fcitx5-android/fcitx5-android/actions/workflows/fdroid.yml) Action **MUST** success)
-- Update translations
+- Sync translations
 
     ```console
     tx --root-config ~/.config/transifex/config --config ./transifex-config.ini pull --use-git-timestamps
