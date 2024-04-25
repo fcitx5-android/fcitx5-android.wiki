@@ -2,7 +2,7 @@ Things to check before releasing a new version. Currently this process is fully 
 
 ## Before release
 
-- Update dependencies (Gradle, AGP, GitHub Actions, etc ...).
+- Update dependencies (Gradle, AGP, GitHub Actions, etc ...). The [Renovate PR#240](https://github.com/fcitx5-android/fcitx5-android/pull/240) should be helpful.
 - Update submodules and prebuilt
 - Make sure it's reproducible ([F-Droid](https://github.com/fcitx5-android/fcitx5-android/actions/workflows/fdroid.yml) Action **MUST** success)
 - Update translations
@@ -11,16 +11,16 @@ Things to check before releasing a new version. Currently this process is fully 
     tx --root-config ~/.config/transifex/config --config ./transifex-config.ini pull --use-git-timestamps
     ```
 
-- Write changelog, under `./fastlane/metadata/android/en-US/changelogs/<new_version_code>.txt`. For F-Droid to display the changelog correctlyh, the version code **MUST** be the biggest among different ABIs, `x86_64`'s version code in this case.
+- Write changelog, under `./fastlane/metadata/android/en-US/changelogs/<new_version_code>.txt`. For F-Droid to display the changelog correctly, the version code **MUST** be the biggest among different ABIs, `x86_64`'s version code in this case.
 - Bump version. (example: [`8dc5135`](https://github.com/fcitx5-android/fcitx5-android/commit/8dc51356d30f1eba8c5ede9d680bd2ee8be59747))
   - Bump `project(<project> VERSION <version>)` in `CMakeLists.txt`, including `app`, all `lib`s and `plugin`s.
   - Bump `baseVersionCode` in `build-logic/convention/src/main/kotlin/Versions.kt`
-- The changelog and version bump *SHOULD* be done in one commit.
+- The changelog and version bump **SHOULD** be done in one commit.
 
 
 ## Create a new tag
 
-- Create an **annotated tag** with message and **GPG signature**, on the "Bump <version>" commit. The tag name **MUST** follow semantic version.
+- Create an **annotated tag** with message and **GPG signature**, on the "Bump \<version\>" commit. The tag name **MUST** follow semantic version.
 
     ```console
     tag -a -s -m "<message>" <tag_name>
