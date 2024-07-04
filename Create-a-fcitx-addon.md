@@ -34,4 +34,4 @@ How to create a fcitx addon in `app` module.
 
 1. If the addon needs to export functions, `<addon_name>_public.h` is also needed.
 
-1. For every `FCITX_ADDON_DECLARE_FUNCTION` in `<addon_name>_public.h`, there **MUST** be a `FCITX_ADDON_EXPORT_FUNCTION` in `<addon_name.h>`. 
+1. For every `FCITX_ADDON_DECLARE_FUNCTION` in `<addon_name>_public.h`, there **MUST** be a `FCITX_ADDON_EXPORT_FUNCTION` in `<addon_name>.h`. 
