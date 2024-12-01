@@ -70,7 +70,8 @@ Things to check before releasing a new version. Currently this process is fully 
     |plugin.jyutping        |[armeabi-v7a][f1]|[arm64-v8a][f2]|[x86][f3]|[x86_64][f4]|
     |plugin.rime            |[armeabi-v7a][g1]|[arm64-v8a][g2]|[x86][g3]|[x86_64][g4]|
     |plugin.sayura          |[armeabi-v7a][h1]|[arm64-v8a][h2]|[x86][h3]|[x86_64][h4]|
-    |plugin.unikey          |[armeabi-v7a][i1]|[arm64-v8a][i2]|[x86][i3]|[x86_64][i4]|
+    |plugin.thai            |[armeabi-v7a][i1]|[arm64-v8a][i2]|[x86][i3]|[x86_64][i4]|
+    |plugin.unikey          |[armeabi-v7a][j1]|[arm64-v8a][j2]|[x86][j3]|[x86_64][j4]|
 
     [a1]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android-<version_name>-armeabi-v7a-release.apk
     [a2]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android-<version_name>-arm64-v8a-release.apk
@@ -109,10 +110,15 @@ Things to check before releasing a new version. Currently this process is fully 
     [h3]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.sayura-<version_name>-x86-release.apk
     [h4]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.sayura-<version_name>-x86_64-release.apk
 
-    [i1]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-armeabi-v7a-release.apk
-    [i2]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-arm64-v8a-release.apk
-    [i3]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-x86-release.apk
-    [i4]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-x86_64-release.apk
+    [i1]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.thai-<version_name>-armeabi-v7a-release.apk
+    [i2]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.thai-<version_name>-arm64-v8a-release.apk
+    [i3]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.thai-<version_name>-x86-release.apk
+    [i4]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.thai-<version_name>-x86_64-release.apk
+
+    [j1]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-armeabi-v7a-release.apk
+    [j2]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-arm64-v8a-release.apk
+    [j3]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-x86-release.apk
+    [j4]: https://github.com/fcitx5-android/fcitx5-android/releases/download/<tag>/org.fcitx.fcitx5.android.plugin.unikey-<version_name>-x86_64-release.apk
 
     ```
 
@@ -171,6 +177,12 @@ Things to check before releasing a new version. Currently this process is fully 
     ```
 
     ### plugin.rime
+
+    ```json
+
+    ```
+
+    ### plugin.thai
 
     ```json
 
