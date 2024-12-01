@@ -49,6 +49,71 @@ Things to check before releasing a new version. Currently this process is fully 
 - Copy-paste the changelog to "Describe this release" and `@mention` appropriate contributors.
 - Wait until [all CI builds](https://jenkins.fcitx-im.org/job/android/) to finish.
 - Download all the APKs and `build-metadata.json`. Plugins' metadata should be renamed to `build-metadata.plugin.<name>.json`.
+
+    <details>
+    <summary>This script could be helpful</summary>
+
+    ```bash
+    #!/bin/bash
+
+    set -e
+
+    VERSION_NAME="0.1.0-0-g78c03d12"
+    ABI_LIST=(
+    arm64-v8a
+    armeabi-v7a
+    x86
+    x86_64
+    )
+    PLUGIN_LIST=(
+    anthy
+    chewing
+    hangul
+    jyutping
+    rime
+    sayura
+    thai
+    unikey
+    )
+    NOABI_LIST=(
+    clipboard_filter
+    )
+
+    function download_file {
+        curl -LO --skip-existing "$1"
+    }
+
+    echo "Downloading app build-metadata"
+    download_file "https://jenkins.fcitx-im.org/job/android/job/fcitx5-android/lastSuccessfulBuild/artifact/out/build-metadata.json"
+    for abi in "${ABI_LIST[@]}"
+    do
+        echo "Downloading app ${abi}"
+        download_file "https://jenkins.fcitx-im.org/job/android/job/fcitx5-android/lastSuccessfulBuild/artifact/out/org.fcitx.fcitx5.android-${VERSION_NAME}-${abi}-release.apk"
+    done
+
+    for plugin in "${PLUGIN_LIST[@]}"
+    do
+        echo "Downloading ${plugin} build-metadata"
+        download_file "https://jenkins.fcitx-im.org/job/android/job/fcitx5-android-plugin-${plugin}/lastSuccessfulBuild/artifact/out/build-metadata.plugin.${plugin}.json"
+        for abi in "${ABI_LIST[@]}"
+        do
+            echo "Downloading plugin ${plugin} ${abi}"
+            download_file "https://jenkins.fcitx-im.org/job/android/job/fcitx5-android-plugin-${plugin}/lastSuccessfulBuild/artifact/out/org.fcitx.fcitx5.android.plugin.${plugin}-${VERSION_NAME}-${abi}-release.apk"
+        done
+    done
+
+    for plugin in "${NOABI_LIST[@]}"
+    do
+        echo "Downloading plugin ${plugin} metadata"
+        download_file "https://jenkins.fcitx-im.org/job/android/job/fcitx5-android-plugin-${plugin/_/-}/lastSuccessfulBuild/artifact/out/build-metadata.plugin.${plugin/_/-}.json"
+        echo "Downloading plugin ${plugin} <noabi>"
+        download_file "https://jenkins.fcitx-im.org/job/android/job/fcitx5-android-plugin-${plugin/_/-}/lastSuccessfulBuild/artifact/out/org.fcitx.fcitx5.android.plugin.${plugin}-${VERSION_NAME}-release.apk"
+    done
+
+    ```
+
+    </details>
+
 - Upload all the APKs and build metadata to release assets.
 - Append **Download** table, **Metadata** content and **Checksum** list to "Describe this release" textfield.
 
