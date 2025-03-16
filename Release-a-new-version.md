@@ -247,13 +247,13 @@ Things to check before releasing a new version. Currently this process is fully 
 
     ```
 
-    ### plugin.thai
+    ### plugin.sayura
 
     ```json
 
     ```
 
-    ### plugin.sayura
+    ### plugin.thai
 
     ```json
 
