@@ -265,6 +265,8 @@ Things to check before releasing a new version. Currently this process is fully 
 
     ```
 
+    </details>
+
     ````
 
     </details>
