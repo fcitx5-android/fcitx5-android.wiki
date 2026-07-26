@@ -11,7 +11,7 @@ Things to check before releasing a new version. Currently this process is fully 
     tx --root-config ~/.config/transifex/config --config ./transifex-config.ini pull --use-git-timestamps
     ```
 
-- Write changelog, under `./fastlane/metadata/android/en-US/changelogs/<new_version_code>.txt`. For F-Droid to display the changelog correctly, the version code **MUST** be the biggest among different ABIs, `x86_64`'s version code in this case.
+- Write changelog, under `app/src/main/play/release-notes/en-US/<new_version_code>.txt`. For F-Droid to display the changelog correctly, the version code **MUST** be the biggest among different ABIs, `x86_64`'s version code in this case. Then remember to change `default.txt` symlink to the latest one.
 - Bump version. (example: [`8dc5135`](https://github.com/fcitx5-android/fcitx5-android/commit/8dc51356d30f1eba8c5ede9d680bd2ee8be59747))
   - Bump `project(<project> VERSION <version>)` in `CMakeLists.txt`, including `app`, all `lib`s and `plugin`s.
   - Bump `baseVersionCode` in `build-logic/convention/src/main/kotlin/Versions.kt`
